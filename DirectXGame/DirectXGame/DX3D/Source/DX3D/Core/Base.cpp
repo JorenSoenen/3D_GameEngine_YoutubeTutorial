@@ -9,6 +9,6 @@ dx3d::Base::Base(const BaseDesc& desc)
 dx3d::Base::~Base() {
 }
 
-Logger& dx3d::Base::GetLogger() const noexcept {
+Logger& dx3d::Base::GetLogger() noexcept {
 	return m_Logger;
 }

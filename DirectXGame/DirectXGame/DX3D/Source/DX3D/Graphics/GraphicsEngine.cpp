@@ -16,13 +16,13 @@ dx3d::GraphicsEngine::GraphicsEngine(const GraphicsEngineDesc desc)
 dx3d::GraphicsEngine::~GraphicsEngine()
 {}
 
-GraphicsDevice& dx3d::GraphicsEngine::GetGraphicsDevice() const noexcept {
+GraphicsDevice& dx3d::GraphicsEngine::GetGraphicsDevice() noexcept {
 	return *m_graphicsDevice;
 }
 
 void dx3d::GraphicsEngine::Render(SwapChain& swapChain) {
 	auto& context = *m_DeviceContext;
-	context.ClearAndSetBackBuffer(swapChain, { 1,0.5f,0,1 });
+	context.ClearAndSetBackBuffer(swapChain, { 1,0,0,1 });
 
 	auto& device = *m_graphicsDevice;
 	device.ExecuteCommandList(context);

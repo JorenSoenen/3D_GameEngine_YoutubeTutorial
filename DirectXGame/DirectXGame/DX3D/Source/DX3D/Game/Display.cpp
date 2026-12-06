@@ -7,6 +7,6 @@ dx3d::Display::Display(const DisplayDesc& desc)
 	m_SwapChain = desc.graphicsDevice.CreateSwapChain({ m_Handle, m_Size });
 }
 
-dx3d::SwapChain& dx3d::Display::GetSwapChain() const noexcept {
+dx3d::SwapChain& dx3d::Display::GetSwapChain() noexcept {
 	return *m_SwapChain;
 }

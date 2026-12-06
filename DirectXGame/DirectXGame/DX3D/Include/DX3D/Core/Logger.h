@@ -11,7 +11,7 @@ namespace dx3d {
 		explicit Logger(LogLevel logLevel = LogLevel::Error);
 		~Logger();
 
-		void Log(LogLevel level, const char* message) const;
+		void Log(LogLevel level, const char* message);
 
 	protected:
 		Logger(const Logger&) = delete;

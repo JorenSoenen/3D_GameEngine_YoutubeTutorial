@@ -12,7 +12,7 @@ dx3d::Logger::~Logger() {
 
 }
 
-void dx3d::Logger::Log(LogLevel level, const char* message) const {
+void dx3d::Logger::Log(LogLevel level, const char* message) {
 	auto logLevelToString = [](LogLevel level) {
 		switch (level) {
 		case dx3d::Logger::LogLevel::Error: return "Error";
