@@ -7,6 +7,8 @@ namespace dx3d {
 	public:
 		explicit Display(const DisplayDesc& desc);
 
+		SwapChain& GetSwapChain() const noexcept;
+
 	private:
 		SwapChainPtr m_SwapChain{};
 	};

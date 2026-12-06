@@ -8,9 +8,12 @@ namespace dx3d {
 		explicit GraphicsEngine(const GraphicsEngineDesc desc);
 		virtual ~GraphicsEngine() override;
 
-		RenderSystem& GetRenderSystem() const noexcept;
+		GraphicsDevice& GetGraphicsDevice() const noexcept;
+
+		void Render(SwapChain& swapChain);
 
 	private:
-		std::shared_ptr<RenderSystem> m_RenderSystem{};
+		std::shared_ptr<GraphicsDevice> m_graphicsDevice{};
+		DeviceContextPtr m_DeviceContext{};
 	};
 }

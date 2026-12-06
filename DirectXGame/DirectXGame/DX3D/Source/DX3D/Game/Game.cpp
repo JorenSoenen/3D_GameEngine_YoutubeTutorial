@@ -9,12 +9,15 @@ dx3d::Game::Game(const GameDesc& desc)
 	m_LoggerPtr{ &m_Logger }
 {
 	m_GraphicsEngine = std::make_unique<GraphicsEngine>(GraphicsEngineDesc{m_Logger});
-	m_Display = std::make_unique<Display>(DisplayDesc{ {m_Logger, desc.windowSize}, m_GraphicsEngine->GetRenderSystem() });
+	m_Display = std::make_unique<Display>(DisplayDesc{ {m_Logger, desc.windowSize}, m_GraphicsEngine->GetGraphicsDevice() });
 
 	DX3DLogInfo("Game initialized.");
 }
 
 dx3d::Game::~Game() {
-	DX3DLogInfo("Game deallocation started.");
+	DX3DLogInfo("Game is shutting down...");
 }
 
+void dx3d::Game::OnInternalUpdate() {
+	m_GraphicsEngine->Render(m_Display->GetSwapChain());
+}

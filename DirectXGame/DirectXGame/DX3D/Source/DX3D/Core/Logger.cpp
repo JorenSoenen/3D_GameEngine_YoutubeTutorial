@@ -8,6 +8,10 @@ dx3d::Logger::Logger(LogLevel logLevel)
 	std::clog << "--------------------------------------\n";
 }
 
+dx3d::Logger::~Logger() {
+
+}
+
 void dx3d::Logger::Log(LogLevel level, const char* message) const {
 	auto logLevelToString = [](LogLevel level) {
 		switch (level) {

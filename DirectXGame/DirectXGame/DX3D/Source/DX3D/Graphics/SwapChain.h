@@ -5,8 +5,16 @@ namespace dx3d {
 	class SwapChain final : public GraphicsResource {
 	public:
 		explicit SwapChain(const SwapChainDesc& desc, const GraphicsResourceDesc& gDesc);
-		//virtual ~SwapChain() override;
+
+		void Present(bool vSync = false);
+		
+	private:
+		void ReloadBuffers();
+
 	private:
 		Microsoft::WRL::ComPtr<IDXGISwapChain> m_SwapChain{};
+		Microsoft::WRL::ComPtr<ID3D11RenderTargetView> m_RTV{};
+
+		friend class DeviceContext;
 	};
 }

@@ -15,8 +15,29 @@ dx3d::SwapChain::SwapChain(const SwapChainDesc& desc, const GraphicsResourceDesc
 	dxgiDesc.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD;
 	dxgiDesc.Windowed = TRUE;
 
-	DX3DGrraphicsLogErrorAndThrow(
+	DX3DGrraphicsLogThrowOnFail(
 		m_Factory.CreateSwapChain(&m_Device, &dxgiDesc, &m_SwapChain),
 		"CreateSwapChain failed."
+	);
+
+	ReloadBuffers();
+}
+
+void dx3d::SwapChain::Present(bool vSync) {
+	DX3DGrraphicsLogThrowOnFail(
+		m_SwapChain->Present(vSync, 0),
+		"Present failed."
+	);
+}
+
+void dx3d::SwapChain::ReloadBuffers() {
+	Microsoft::WRL::ComPtr<ID3D11Texture2D> buffer{};
+	DX3DGrraphicsLogThrowOnFail(
+		m_SwapChain->GetBuffer(0, IID_PPV_ARGS(&buffer)),
+		"GetBuffer failed."
+	);
+	DX3DGrraphicsLogThrowOnFail(
+		m_Device.CreateRenderTargetView(buffer.Get(), nullptr, &m_RTV),
+		"CreateRenderTargetView failed."
 	);
 }

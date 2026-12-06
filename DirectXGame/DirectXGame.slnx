@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="DirectXGame/DirectXGame.vcxproj" />
+  <Project Path="DirectXGame/DirectXGame.vcxproj" Id="ccd8aee8-9062-4955-9227-4653b7fa4c4f" />
 </Solution>

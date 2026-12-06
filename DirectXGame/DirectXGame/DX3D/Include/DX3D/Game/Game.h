@@ -12,6 +12,9 @@ namespace dx3d {
 		virtual void Run() final;
 
 	private:
+		void OnInternalUpdate();
+
+	private:
 		std::unique_ptr<Logger> m_LoggerPtr{};
 		std::unique_ptr<GraphicsEngine> m_GraphicsEngine{};
 		std::unique_ptr<Display> m_Display{};

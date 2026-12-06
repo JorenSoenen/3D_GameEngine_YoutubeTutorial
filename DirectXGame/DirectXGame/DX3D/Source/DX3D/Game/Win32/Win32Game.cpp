@@ -13,6 +13,6 @@ void dx3d::Game::Run() {
 			TranslateMessage(&msg);
 			DispatchMessage(&msg);
 		}
-		Sleep(1);
+		OnInternalUpdate();
 	}
 }
