@@ -1,0 +1,15 @@
+#pragma once
+#include <DX3D/Core/Common.h>
+
+namespace dx3d {
+	namespace GraphicsUtils {
+		inline const char* GetShaderModelTarget(ShaderType type) {
+			switch (type)	
+			{
+			case dx3d::ShaderType::VertexShader: return "vs_5_0";
+			case dx3d::ShaderType::PixelShader: return "ps_5_0";
+			default: return "";
+			}
+		}
+	}
+}

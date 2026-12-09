@@ -11,6 +11,25 @@ dx3d::GraphicsEngine::GraphicsEngine(const GraphicsEngineDesc desc)
 
 	auto& device = *m_graphicsDevice;
 	m_DeviceContext = device.CreateDeviceContext();
+
+	constexpr char shaderSourceCode[] =
+		R"(
+void VSMain()
+{
+float3 p = float4(1,1,1,1);
+}
+void PSMain()
+{
+}
+)";
+	constexpr char shaderSourceName[] = "Basic";
+	constexpr auto shaderSourceCodeSize = std::size(shaderSourceCode);
+
+	auto vs  = device.CompileShader({shaderSourceName, shaderSourceCode, shaderSourceCodeSize,
+		"VSMain", ShaderType::VertexShader});
+
+	auto ps  = device.CompileShader({shaderSourceName, shaderSourceCode, shaderSourceCodeSize,
+		"VSMain", ShaderType::PixelShader});
 }
 
 dx3d::GraphicsEngine::~GraphicsEngine()

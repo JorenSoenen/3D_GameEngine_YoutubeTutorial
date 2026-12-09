@@ -3,6 +3,8 @@
 dx3d::SwapChain::SwapChain(const SwapChainDesc& desc, const GraphicsResourceDesc& gDesc)
 	:GraphicsResource(gDesc)
 {
+	if (!desc.winHandle) DX3DLogThrowInvalidArg("No window handle provided.");
+
 	DXGI_SWAP_CHAIN_DESC dxgiDesc{};
 	dxgiDesc.BufferDesc.Width = std::max(1, desc.winSize.width);
 	dxgiDesc.BufferDesc.Height = std::max(1, desc.winSize.height);
@@ -15,7 +17,7 @@ dx3d::SwapChain::SwapChain(const SwapChainDesc& desc, const GraphicsResourceDesc
 	dxgiDesc.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD;
 	dxgiDesc.Windowed = TRUE;
 
-	DX3DGrraphicsLogThrowOnFail(
+	DX3DGraphicsLogThrowOnFail(
 		m_Factory.CreateSwapChain(&m_Device, &dxgiDesc, &m_SwapChain),
 		"CreateSwapChain failed."
 	);
@@ -24,7 +26,7 @@ dx3d::SwapChain::SwapChain(const SwapChainDesc& desc, const GraphicsResourceDesc
 }
 
 void dx3d::SwapChain::Present(bool vSync) {
-	DX3DGrraphicsLogThrowOnFail(
+	DX3DGraphicsLogThrowOnFail(
 		m_SwapChain->Present(vSync, 0),
 		"Present failed."
 	);
@@ -32,11 +34,11 @@ void dx3d::SwapChain::Present(bool vSync) {
 
 void dx3d::SwapChain::ReloadBuffers() {
 	Microsoft::WRL::ComPtr<ID3D11Texture2D> buffer{};
-	DX3DGrraphicsLogThrowOnFail(
+	DX3DGraphicsLogThrowOnFail(
 		m_SwapChain->GetBuffer(0, IID_PPV_ARGS(&buffer)),
 		"GetBuffer failed."
 	);
-	DX3DGrraphicsLogThrowOnFail(
+	DX3DGraphicsLogThrowOnFail(
 		m_Device.CreateRenderTargetView(buffer.Get(), nullptr, &m_RTV),
 		"CreateRenderTargetView failed."
 	);

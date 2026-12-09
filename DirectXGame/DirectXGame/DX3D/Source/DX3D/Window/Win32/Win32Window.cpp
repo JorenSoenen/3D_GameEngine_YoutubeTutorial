@@ -29,7 +29,7 @@ dx3d::Window::Window(const WindowDesc& desc)
 	static const auto windowClassId = std::invoke(registerWindowClassFunction);
 	
 
-	if (!windowClassId) DX3DLogErrorAndThrow("RegisterClassEx failed.");
+	if (!windowClassId) DX3DLogThrowError("RegisterClassEx failed.");
 
 	RECT rc{ 0,0,m_Size.width,m_Size.height };
 	AdjustWindowRect(&rc, WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU, false);
@@ -41,7 +41,7 @@ dx3d::Window::Window(const WindowDesc& desc)
 		rc.right - rc.left, rc.bottom - rc.top,
 		NULL, NULL, NULL, NULL);
 
-	if (!m_Handle)DX3DLogErrorAndThrow("CreateWindowEx failed.");
+	if (!m_Handle)DX3DLogThrowError("CreateWindowEx failed.");
 
 	ShowWindow(static_cast<HWND>(m_Handle), SW_SHOW);
 }

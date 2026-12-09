@@ -4,7 +4,7 @@
 dx3d::DeviceContext::DeviceContext(const GraphicsResourceDesc& gDesc)
 	: GraphicsResource(gDesc)
 {
-	DX3DGrraphicsLogThrowOnFail(
+	DX3DGraphicsLogThrowOnFail(
 		m_Device.CreateDeferredContext(0, &m_Context),
 		"CreateDeferredContext failed."
 	);

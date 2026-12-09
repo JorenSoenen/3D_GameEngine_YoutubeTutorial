@@ -18,3 +18,18 @@ namespace dx3d {
 		Logger& m_Logger;
 	};
 }
+
+#define DX3DLogInfo(message)\
+	DX3DLog(GetLogger(),Logger::LogLevel::Info, message)
+
+#define DX3DLogWarning(message)\
+	DX3DLog(GetLogger(),Logger::LogLevel::Warning, message)
+
+#define DX3DLogError(message)\
+	DX3DLog(GetLogger(),Logger::LogLevel::Error, message)
+
+#define DX3DLogThrowError(message)\
+	DX3DLogThrow(GetLogger(),std::runtime_error, Logger::LogLevel::Error, message)
+
+#define DX3DLogThrowInvalidArg(message)\
+	DX3DLogThrow(GetLogger(),std::invalid_argument, Logger::LogLevel::Error, message)
