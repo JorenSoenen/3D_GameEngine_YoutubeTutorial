@@ -42,6 +42,14 @@ namespace dx3d {
 		const char* shaderEntryPoint{};
 		ShaderType shaderType{};
 	};
+	struct ShaderBinaryData {
+		const void* data{};
+		size_t dataSize{};
+	};
+	struct GraphicsPipelineStateDesc {
+		const ShaderBinary& vs;
+		const ShaderBinary& ps;
+	};
 
 	struct GameDesc {
 		Rect windowSize{ 1280,720 };

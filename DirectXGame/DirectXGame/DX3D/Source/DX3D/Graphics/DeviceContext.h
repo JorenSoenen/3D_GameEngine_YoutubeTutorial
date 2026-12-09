@@ -7,6 +7,7 @@ namespace dx3d {
 	public:
 		explicit DeviceContext(const GraphicsResourceDesc& gDesc);
 		void ClearAndSetBackBuffer(const SwapChain& swapChain, const Vec4& color);
+		void SetGraphicsPipelineState(const GraphicsPipelineState& pipeline);
 
 	private:
 		Microsoft::WRL::ComPtr<ID3D11DeviceContext> m_Context{};

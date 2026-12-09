@@ -16,7 +16,6 @@ dx3d::GraphicsEngine::GraphicsEngine(const GraphicsEngineDesc desc)
 		R"(
 void VSMain()
 {
-float3 p = float4(1,1,1,1);
 }
 void PSMain()
 {
@@ -30,6 +29,8 @@ void PSMain()
 
 	auto ps  = device.CompileShader({shaderSourceName, shaderSourceCode, shaderSourceCodeSize,
 		"VSMain", ShaderType::PixelShader});
+
+	m_Pipeline = device.CreateGraphicsPipelineState({ *vs, *ps });
 }
 
 dx3d::GraphicsEngine::~GraphicsEngine()
@@ -42,6 +43,7 @@ GraphicsDevice& dx3d::GraphicsEngine::GetGraphicsDevice() noexcept {
 void dx3d::GraphicsEngine::Render(SwapChain& swapChain) {
 	auto& context = *m_DeviceContext;
 	context.ClearAndSetBackBuffer(swapChain, { 1,0,0,1 });
+	context.SetGraphicsPipelineState(*m_Pipeline);
 
 	auto& device = *m_graphicsDevice;
 	device.ExecuteCommandList(context);

@@ -15,5 +15,6 @@ namespace dx3d {
 	private:
 		std::shared_ptr<GraphicsDevice> m_graphicsDevice{};
 		DeviceContextPtr m_DeviceContext{};
+		GraphicsPipelineStatePtr m_Pipeline{};
 	};
 }

@@ -3,7 +3,8 @@
 #include <d3dcompiler.h>
 
 dx3d::ShaderBinary::ShaderBinary(const ShaderCompileDesc& desc, const GraphicsResourceDesc& gDesc)
-	: GraphicsResource(gDesc)
+	: GraphicsResource(gDesc),
+	m_Type{ desc.shaderType }
 {
 	if(!desc.shaderSourceName) DX3DLogThrowInvalidArg("No shader source name provided.");
 	if(!desc.shaderSourceCode) DX3DLogThrowInvalidArg("No shader source code provided.");
@@ -35,4 +36,15 @@ dx3d::ShaderBinary::ShaderBinary(const ShaderCompileDesc& desc, const GraphicsRe
 		errorBlob.Get()
 	);
 
+}
+
+dx3d::ShaderBinaryData dx3d::ShaderBinary::GetData() const noexcept {
+	return {
+		m_Blob->GetBufferPointer(),
+		m_Blob->GetBufferSize()
+	};
+}
+
+dx3d::ShaderType dx3d::ShaderBinary::GetType() const noexcept {
+	return m_Type;
 }
