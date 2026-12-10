@@ -2,6 +2,8 @@
 #include <DX3D/Graphics/GraphicsDevice.h>
 #include <DX3D/Graphics/DeviceContext.h>
 #include <DX3D/Graphics/SwapChain.h>
+#include <DX3D/Math/Vec3.h>
+#include <DX3D/Graphics/VertexBuffer.h>
 using namespace dx3d;
 
 dx3d::GraphicsEngine::GraphicsEngine(const GraphicsEngineDesc desc)
@@ -14,13 +16,16 @@ dx3d::GraphicsEngine::GraphicsEngine(const GraphicsEngineDesc desc)
 
 	constexpr char shaderSourceCode[] =
 		R"(
-void VSMain()
+float4 VSMain(float3 pos: POSITION): SV_Position
 {
+return float4(pos.xyz, 1.0);
 }
-void PSMain()
+float4 PSMain(): SV_Target
 {
+return float4(1.0,1.0,1.0,1.0);
 }
 )";
+
 	constexpr char shaderSourceName[] = "Basic";
 	constexpr auto shaderSourceCodeSize = std::size(shaderSourceCode);
 
@@ -28,9 +33,16 @@ void PSMain()
 		"VSMain", ShaderType::VertexShader});
 
 	auto ps  = device.CompileShader({shaderSourceName, shaderSourceCode, shaderSourceCodeSize,
-		"VSMain", ShaderType::PixelShader});
+		"PSMain", ShaderType::PixelShader});
 
 	m_Pipeline = device.CreateGraphicsPipelineState({ *vs, *ps });
+
+	const Vec3 vertexList[] = {
+		{-0.5f, -0.5f, 0.0f},
+		{0.0f, 0.5f, 0.0f},
+		{0.5f, -0.5f, 0.0f}
+	};
+	m_VB = device.CreateVertexBuffer({ vertexList , std::size(vertexList), sizeof(Vec3) });
 }
 
 dx3d::GraphicsEngine::~GraphicsEngine()
@@ -44,6 +56,12 @@ void dx3d::GraphicsEngine::Render(SwapChain& swapChain) {
 	auto& context = *m_DeviceContext;
 	context.ClearAndSetBackBuffer(swapChain, { 1,0,0,1 });
 	context.SetGraphicsPipelineState(*m_Pipeline);
+
+	context.SetViewportSize(swapChain.GetSize());
+
+	auto& vb = *m_VB;
+	context.SetVertexBuffer(vb);
+	context.DrawTriangleList(vb.GetVertexListSize(), 0u);
 
 	auto& device = *m_graphicsDevice;
 	device.ExecuteCommandList(context);

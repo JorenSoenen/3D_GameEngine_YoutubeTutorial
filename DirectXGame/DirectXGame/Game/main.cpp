@@ -1,10 +1,9 @@
-//#include <iostream>
 #include <DX3D/All.h>
 
 int main() {
 	try {
 		dx3d::Game game{ { {1280,720}, dx3d::Logger::LogLevel::Info } };
-		//dx3d::Game game{ { 1280,720}, {dx3d::Logger::LogLevel::Info} };
+
 		game.Run();
 	}
 	catch (const std::runtime_error&) {
@@ -19,6 +18,6 @@ int main() {
 	catch (...) {
 		return EXIT_FAILURE;
 	}
-	//std::cout << "Hello world!\n";
+
 	return 0;
 }

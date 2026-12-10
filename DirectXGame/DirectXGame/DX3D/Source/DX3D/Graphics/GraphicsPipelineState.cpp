@@ -14,6 +14,15 @@ dx3d::GraphicsPipelineState::GraphicsPipelineState(const GraphicsPipelineStateDe
 	auto vs = desc.vs.GetData();
 	auto ps = desc.ps.GetData();
 
+	constexpr D3D11_INPUT_ELEMENT_DESC elements[] = {
+		{"POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0}
+	};
+
+	DX3DGraphicsLogThrowOnFail(
+		m_Device.CreateInputLayout(elements, std::size(elements), vs.data, vs.dataSize, &m_Layout),
+		"CreateInputLayout failed."
+	);
+
 	DX3DGraphicsLogThrowOnFail(
 		m_Device.CreateVertexShader(vs.data, vs.dataSize, nullptr, &m_Vs),
 		"CreateVertexShader failed."

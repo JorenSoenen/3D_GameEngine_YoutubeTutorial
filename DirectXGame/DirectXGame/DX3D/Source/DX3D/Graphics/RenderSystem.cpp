@@ -4,6 +4,7 @@
 #include <DX3D/Graphics/DeviceContext.h>
 #include <DX3D/Graphics/ShaderBinary.h>
 #include <DX3D/Graphics/GraphicsPipelineState.h>
+#include <DX3D/Graphics/VertexBuffer.h>
 using namespace dx3d;
 
 dx3d::GraphicsDevice::GraphicsDevice(const GraphicsDeviceDesc& desc)
@@ -54,6 +55,10 @@ ShaderBinaryPtr dx3d::GraphicsDevice::CompileShader(const ShaderCompileDesc& des
 
 GraphicsPipelineStatePtr dx3d::GraphicsDevice::CreateGraphicsPipelineState(const GraphicsPipelineStateDesc& desc) {
 	return std::make_shared<GraphicsPipelineState>(desc, GetGraphicsResourceDesc());
+}
+
+VertexBufferPtr dx3d::GraphicsDevice::CreateVertexBuffer(const VertexBufferDesc& desc) {
+	return std::make_shared<VertexBuffer>(desc, GetGraphicsResourceDesc());
 }
 
 void dx3d::GraphicsDevice::ExecuteCommandList(DeviceContext& context) {

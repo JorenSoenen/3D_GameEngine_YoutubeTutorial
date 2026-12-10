@@ -16,5 +16,6 @@ namespace dx3d {
 		std::shared_ptr<GraphicsDevice> m_graphicsDevice{};
 		DeviceContextPtr m_DeviceContext{};
 		GraphicsPipelineStatePtr m_Pipeline{};
+		VertexBufferPtr m_VB{};
 	};
 }

@@ -9,6 +9,7 @@ namespace dx3d {
 	private:
 		Microsoft::WRL::ComPtr<ID3D11VertexShader> m_Vs{};
 		Microsoft::WRL::ComPtr<ID3D11PixelShader> m_Ps{};
+		Microsoft::WRL::ComPtr<ID3D11InputLayout> m_Layout{};
 
 		friend class DeviceContext;
 	};

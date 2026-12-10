@@ -1,7 +1,8 @@
 #include <DX3D/Graphics/SwapChain.h>
 
 dx3d::SwapChain::SwapChain(const SwapChainDesc& desc, const GraphicsResourceDesc& gDesc)
-	:GraphicsResource(gDesc)
+	:GraphicsResource(gDesc),
+	m_Size{ desc.winSize }
 {
 	if (!desc.winHandle) DX3DLogThrowInvalidArg("No window handle provided.");
 
@@ -23,6 +24,10 @@ dx3d::SwapChain::SwapChain(const SwapChainDesc& desc, const GraphicsResourceDesc
 	);
 
 	ReloadBuffers();
+}
+
+dx3d::Rect dx3d::SwapChain::GetSize() const noexcept {
+	return m_Size;
 }
 
 void dx3d::SwapChain::Present(bool vSync) {

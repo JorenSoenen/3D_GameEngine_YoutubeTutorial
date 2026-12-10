@@ -8,6 +8,9 @@ namespace dx3d {
 		explicit DeviceContext(const GraphicsResourceDesc& gDesc);
 		void ClearAndSetBackBuffer(const SwapChain& swapChain, const Vec4& color);
 		void SetGraphicsPipelineState(const GraphicsPipelineState& pipeline);
+		void SetVertexBuffer(const VertexBuffer& buffer);
+		void SetViewportSize(const Rect& size);
+		void DrawTriangleList(ui32 vertexCount, ui32 startVertexLocation);
 
 	private:
 		Microsoft::WRL::ComPtr<ID3D11DeviceContext> m_Context{};
